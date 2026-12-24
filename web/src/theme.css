@@ -1,0 +1,9 @@
+@font-face { font-family: "Archivo"; src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+/* Colours come from the catalogue: racing green frames, red helmets, yellow jerseys. */
+:root {
+  --face: "Archivo", system-ui, sans-serif;
+  --bg: #f4f7f5; --panel: #ffffff; --wash: #e8eeea; --ink: #10201a; --soft: #50625a; --line: #d3ddd7; --line-strong: #a9b9b0;
+  --accent: #0b5d42; --on-accent: #ffffff;
+  --bikes: #0b5d42; --accessories: #d2452d; --clothing: #d99a00;
+}
+h1, h2 { font-stretch: 88%; }
