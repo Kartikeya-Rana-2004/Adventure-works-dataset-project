@@ -103,7 +103,8 @@ class AdventureWorksLakehouse:
 
         cleaned = (
             bronze_customers.dropDuplicates(["CustomerKey"])
-            .withColumn("AnnualIncome", F.col("AnnualIncome").cast("double"))
+            # The file writes incomes as "$90,000 ". A plain cast can't read that and gives null, or an error in ANSI mode.
+            .withColumn("AnnualIncome", F.regexp_replace(F.col("AnnualIncome"), r"[$,\s]", "").cast("double"))
             .withColumn("TotalChildren", F.col("TotalChildren").cast("integer"))
             .withColumn("FullName", F.concat_ws(" ", F.col("Prefix"), F.col("FirstName"), F.col("LastName")))
             .withColumn("EmailAddress", F.lower(F.trim(F.col("EmailAddress"))))
@@ -145,14 +146,13 @@ class AdventureWorksLakehouse:
         return silver_products
 
     def build_silver_sales(self, bronze_sales):
-        """Cleanses sales transactions and computes revenue metrics."""
+        """Cleanses sales transactions. Revenue needs the product price, so it is added in the gold step."""
         print("Transforming Silver Sales Transactions...")
         silver_sales = (
             bronze_sales.filter(F.col("OrderNumber").isNotNull())
             .withColumn("OrderDate", F.to_date(F.col("OrderDate")))
             .withColumn("OrderQuantity", F.col("OrderQuantity").cast("integer"))
             .withColumn("OrderLineItem", F.col("OrderLineItem").cast("integer"))
-            .withColumn("revenue_cents", (F.col("OrderQuantity") * 100).cast("long"))
         )
         return silver_sales
 

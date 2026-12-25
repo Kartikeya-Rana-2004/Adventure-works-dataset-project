@@ -1,0 +1,150 @@
+{
+  "execution": "bronze, silver and gold steps in SQLite on one computer; not a run of Azure, Spark or dbt",
+  "loaded": {
+    "customers": {
+      "added": 18148,
+      "changed": 0
+    },
+    "sales": {
+      "2015": 2630,
+      "2016": 23935,
+      "2017": 29481
+    }
+  },
+  "sales": 24914587,
+  "orders": 25164,
+  "lines": 56046,
+  "lines_added_by_loading_again": 0,
+  "tests_run": 17,
+  "tests_failed": 0,
+  "tests": [
+    {
+      "model": "fct_sales",
+      "column": "OrderNumber",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "OrderLineItem",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "ProductKey",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "ProductKey",
+      "test": "relationships",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "CustomerKey",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "CustomerKey",
+      "test": "relationships",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "OrderQuantity",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "fct_sales",
+      "column": "GrossRevenue",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_customers",
+      "column": "customer_sk",
+      "test": "unique",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_customers",
+      "column": "customer_sk",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_customers",
+      "column": "CustomerKey",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_customers",
+      "column": "is_current",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_customers",
+      "column": "is_current",
+      "test": "accepted_values",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_products",
+      "column": "ProductKey",
+      "test": "unique",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_products",
+      "column": "ProductKey",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_products",
+      "column": "ProductCost",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    },
+    {
+      "model": "dim_products",
+      "column": "ProductPrice",
+      "test": "not_null",
+      "rows_breaking_it": 0
+    }
+  ],
+  "history": {
+    "made_up_change": "every fifth skilled manual worker moves to management on 2017-01-01",
+    "customers_changed": 918,
+    "sales_2016_before": {
+      "Clerical": 1572696.13,
+      "Management": 1712312.8,
+      "Manual": 914245.71,
+      "Professional": 3122563.69,
+      "Skilled Manual": 2002385.46
+    },
+    "sales_2016_if_overwritten": {
+      "Clerical": 1572696.13,
+      "Management": 2142438.27,
+      "Manual": 914245.71,
+      "Professional": 3122563.69,
+      "Skilled Manual": 1572259.99
+    },
+    "sales_2016_with_history": {
+      "Clerical": 1572696.13,
+      "Management": 1712312.8,
+      "Manual": 914245.71,
+      "Professional": 3122563.69,
+      "Skilled Manual": 2002385.46
+    },
+    "overlapping_versions": 0
+  }
+}

@@ -40,10 +40,16 @@ flowchart LR
 
 ## Status
 
+- `local_run/warehouse.py` runs the same bronze, silver and gold steps in SQLite on one computer. All 17 dbt tests in `schema.yml` pass on the result, and loading every sales file a second time adds 0 lines. The saved run is in `evidence/local-run.json`.
 - The dashboard runs on `data/` directly. It isn't connected to Azure.
-- The repo has no saved run of the Azure, Databricks or dbt steps.
+- The repo has no saved run of the Azure, Databricks or dbt steps themselves.
 - `schema.yml` defines 17 dbt tests. dbt also needs `silver` source definitions and a connection profile, which aren't in the repo.
-- `dim_customers` has the columns for type 2 history, but the job doesn't yet close old rows when a customer changes.
+- The local run closes a customer's old row when they change. The Spark job has the columns for this but doesn't do it yet.
+- Writing the local run showed a bug in the Spark job. Incomes arrive as `"$90,000 "`, and a plain cast to a number can't read that. The job now removes the symbols first. I haven't rerun it in Spark.
+
+## Why keep old customer rows
+
+`evidence/local-run.json` also tries a made-up change: 918 skilled manual workers move to management on January 1, 2017. If the old rows are overwritten, the 2016 report changes by $430,125, even though nothing was sold differently. With history kept, 2016 stays the same to the cent.
 
 ## Files
 
@@ -53,8 +59,17 @@ flowchart LR
 | `databricks/pyspark_medallion_pipeline.py` | Bronze, silver and gold steps |
 | `dbt_project/models/` | Gold models and tests |
 | `data/` | AdventureWorks CSV files |
+| `local_run/warehouse.py` | The same steps in SQLite, with the dbt tests and customer history |
 | `scripts/export_site_data.py` | Calculates the dashboard's numbers |
 | `web/` | Dashboard source |
+
+## Run it on your computer
+
+```bash
+pip install pyyaml
+python local_run/warehouse.py --database warehouse.sqlite
+python -m unittest discover -s tests
+```
 
 ## Run the Spark pipeline
 
