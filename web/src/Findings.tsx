@@ -5,9 +5,11 @@ import { EvilBarChart } from "@/components/evilcharts/charts/recharts-bar-chart"
 import { EvilLineChart } from "@/components/evilcharts/charts/recharts-line-chart";
 import { ChartTooltip, ChartTooltipContent } from "@/components/evilcharts/ui/recharts-tooltip";
 import { RangeSlider } from "@/components/motion/range-slider";
+import { Select } from "@/components/affectui/select";
 import { Art } from "./art";
 import { colorOf, flat, int, monthName, months, pct, sales, short, total, types, usd } from "./data";
 import { Head, Key, Read, Section } from "./ui/kit";
+import { usePhone } from "./ui/phone";
 
 const { launch, halves, repeat } = sales;
 const money = (label: (r: any) => string, f: (n: number) => string, names: Record<string, string>) => (
@@ -23,11 +25,11 @@ export function JulySection() {
     <Section id="launch" title="In July 2016 the shop started selling more than two kinds of bike" lead={`Until then it sold road and mountain bikes, one per order. That month it added touring bikes and ${types.filter((t) => t.category !== "Bikes").length} types of accessories and clothing.`}>
       <div className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
         <div><Head title="Orders went up" note="Orders each month. The dashed line marks July 2016." />
-          <EvilBarChart data={rows} config={{ orders: { label: "Orders", colors: flat("#6d3fd6") } }} barRadius={3} barCategoryGap={3} className="h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
+          <EvilBarChart data={rows} config={{ orders: { label: "Orders", colors: flat("var(--bikes)") } }} barRadius={3} barCategoryGap={3} className="h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
             <EvilBarChart.Grid strokeDasharray="0" />{axis}<EvilBarChart.YAxis width={52} tickFormatter={int} fontSize={15} />{money((r) => monthName(r.month, true), int, { orders: "Orders" })}<EvilBarChart.Bar dataKey="orders" />{Launch()}
           </EvilBarChart></div>
         <div><Head title="The average order got smaller" note="Average value of an order each month." />
-          <EvilLineChart data={rows} config={{ value: { label: "Average order", colors: flat("#6d3fd6") } }} className="h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
+          <EvilLineChart data={rows} config={{ value: { label: "Average order", colors: flat("var(--bikes)") } }} className="h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
             <EvilLineChart.Grid strokeDasharray="0" /><EvilLineChart.XAxis dataKey="month" tickFormatter={(m) => monthName(m)} minTickGap={40} fontSize={15} /><EvilLineChart.YAxis width={62} domain={[0, 4000]} ticks={[0, 1000, 2000, 3000, 4000]} tickFormatter={(v) => usd(v)} fontSize={15} />{money((r) => monthName(r.month, true), usd, { value: "Average order" })}<EvilLineChart.Line dataKey="value" strokeWidth={2.5} />{Launch()}
           </EvilLineChart></div>
       </div>
@@ -36,7 +38,7 @@ export function JulySection() {
   );
 }
 
-const BIKES = types.filter((t) => t.category === "Bikes"), LINES = ["#6d3fd6", "#e06a1b", "#0b8f86"];
+const BIKES = types.filter((t) => t.category === "Bikes"), LINES = ["var(--bikes)", "var(--clothing)", "var(--accessories)"];
 export function BikePrices() {
   const rows = months.map((month, i) => ({ month, ...Object.fromEntries(BIKES.map((b, k) => [`b${k}`, b.sold[i] ? Math.round(b.sales[i] / b.sold[i]) : null])) })) as Record<string, string | number | null>[];
   const at = (k: number, i: number) => BIKES[k].sales[i] / BIKES[k].sold[i];
@@ -77,13 +79,13 @@ export function CustomersSection() {
         <div><Head title="How much the biggest customers spend" note="Drag to pick a share of customers, starting with those who spent the most." />
           <p className="num mt-0 mb-4 text-[1.5rem] leading-snug tracking-[-0.03em]">The top {top}% ({int(n)} people) brought in {pct(sales.curve[top], 1)} of sales</p>
           <RangeSlider value={top} onValueChange={setTop} min={1} max={100} step={1} showTicks={false} aria-label="Share of customers, biggest spenders first" formatValueText={(v: number) => `Top ${v}% of customers`} />
-          <EvilAreaChart data={rows} config={{ y: { label: "Share of sales", colors: flat("#6d3fd6") } }} className="mt-5 h-60 w-full" chartProps={{ margin: { left: 0, right: 14, top: 8 } }}>
+          <EvilAreaChart data={rows} config={{ y: { label: "Share of sales", colors: flat("var(--bikes)") } }} className="mt-5 h-60 w-full" chartProps={{ margin: { left: 0, right: 14, top: 8 } }}>
             <EvilAreaChart.Grid strokeDasharray="0" /><EvilAreaChart.XAxis dataKey="x" type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} fontSize={15} /><EvilAreaChart.YAxis width={54} domain={[0, 100]} tickFormatter={(v) => `${v}%`} fontSize={15} />
             {money((r) => `Top ${r.x}% of customers`, (v) => `${v}%`, { y: "Share of sales" })}<EvilAreaChart.Area dataKey="y" strokeVariant="solid" strokeWidth={2.5} areaProps={{ isAnimationActive: false } as never} /><ReferenceLine x={top} stroke="var(--ink)" strokeWidth={1.5} />
           </EvilAreaChart></div>
         <div><Head title="First orders and repeat orders" note="Orders in each quarter of the year." />
           <Key items={[["First order", "var(--bikes)"], ["Repeat order", "var(--clothing)"]]} />
-          <EvilBarChart data={quarters} config={{ first: { label: "First order", colors: flat("#6d3fd6") }, later: { label: "Repeat order", colors: flat("#e06a1b") } }} stackType="stacked" barRadius={3} barCategoryGap={8} className="mt-5 h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
+          <EvilBarChart data={quarters} config={{ first: { label: "First order", colors: flat("var(--bikes)") }, later: { label: "Repeat order", colors: flat("var(--clothing)") } }} stackType="stacked" barRadius={3} barCategoryGap={8} className="mt-5 h-72 w-full" chartProps={{ margin: { left: 0, right: 8, top: 8 } }}>
             <EvilBarChart.Grid strokeDasharray="0" /><EvilBarChart.XAxis dataKey="q" minTickGap={18} fontSize={15} /><EvilBarChart.YAxis width={52} tickFormatter={int} fontSize={15} />{money((r) => r.q, int, { first: "First order", later: "Repeat order" })}<EvilBarChart.Bar dataKey="first" /><EvilBarChart.Bar dataKey="later" />
           </EvilBarChart>
           <Read>Nobody in the files ordered twice before July 2016. By spring 2017, repeat orders were <b>{pct(last.later / (last.first + last.later))}</b> of the total.</Read></div>
@@ -100,19 +102,21 @@ export function TogetherSection() {
   const share = launch.bikeOrdersWithExtras / launch.bikeOrders;
   const [cell, setCell] = useState<[number, number]>(() => [HEAT.findIndex((h) => h.t.name === "Helmets"), HEAT.findIndex((h) => h.t.name === "Tires and Tubes")]);
   const cells = useMemo(() => HEAT.map((a) => HEAT.map((b) => (a === b ? null : sales.together[a.i][b.i] / a.n))), []);
-  const [r, c] = cell, a = HEAT[r], b = HEAT[c];
+  const narrow = usePhone(820), [r, c] = cell, a = HEAT[r], b = HEAT[c];
   return (
     <Section id="together" title={`${pct(share)} of bike orders include something else`} lead={`Since July 2016, ${int(launch.bikeOrdersWithExtras)} of ${int(launch.bikeOrders)} bike orders also had an accessory or a piece of clothing in them.`}>
-      <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)]">
-        <div className="heat-box" tabIndex={0} role="region" aria-label="Products bought in the same order"><table className="heat num">
+      <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        {narrow ? <div><Select size="lg" aria-label="Product in the order" options={HEAT.map((h, i) => ({ value: String(i), label: h.t.name }))} value={String(r)} onChange={(v) => setCell([Number(v), Number(v) === c ? (c + 1) % HEAT.length : c])} />
+          <ul className="pairs num" aria-label={`Bought with ${a.t.name}`}>{HEAT.map((h, x) => ({ h, x, v: cells[r][x] })).filter((o) => o.v != null).sort((p, q) => q.v! - p.v!).map(({ h, x, v }) => <li key={x}><span>{h.t.name}</span><span>{pct(v!)}</span><span className="bar"><i style={{ width: pct(Math.min(1, v!), 1) }} /></span></li>)}</ul></div>
+        : <div><table className="heat num">
           <thead><tr><td />{HEAT.map((h) => <th key={h.t.name} scope="col"><span>{h.t.name}</span></th>)}</tr></thead>
           <tbody>{HEAT.map((h, y) => <tr key={h.t.name}><th scope="row">{h.t.name}</th>{cells[y].map((v, x) => <td key={x}>{v == null ? <span className="same" /> : <button type="button" aria-pressed={r === y && c === x} aria-label={`${pct(v)} of orders with ${h.t.name} also had ${HEAT[x].t.name}`} onPointerEnter={() => setCell([y, x])} onFocus={() => setCell([y, x])} onClick={() => setCell([y, x])}
-            style={{ background: `color-mix(in oklab, var(--accent) ${Math.round(5 + Math.min(1, v / 0.6) * 95)}%, white)`, color: v > 0.5 ? "#fff" : "var(--ink)" }}>{Math.round(v * 100)}</button>}</td>)}</tr>)}</tbody>
-        </table></div>
-        <div className="lg:pt-24" aria-live="polite"><div className="flex items-center gap-3"><span className="tile big"><Art name={a.t.name} /></span><span className="text-3xl text-(--soft)">+</span><span className="tile big"><Art name={b.t.name} /></span></div>
-          <p className="mt-5 mb-0 text-[1.375rem] leading-snug tracking-[-0.02em]">{pct(sales.together[a.i][b.i] / a.n)} of orders with {a.t.name.toLowerCase()} also had {b.t.name.toLowerCase()}.</p><p className="num mt-2 mb-0 text-(--soft)">{int(sales.together[a.i][b.i])} of {int(a.n)} orders</p></div>
+            style={{ background: `color-mix(in oklab, var(--accent) ${Math.round(5 + Math.min(1, v / 0.6) * 95)}%, white)`, color: v > 0.5 ? "var(--white)" : "var(--ink)" }}>{Math.round(v * 100)}</button>}</td>)}</tr>)}</tbody>
+        </table></div>}
+        {!narrow && <div className="lg:pt-24" aria-live="polite"><div className="flex items-center gap-3"><span className="tile big"><Art name={a.t.name} /></span><span className="text-3xl text-(--soft)">+</span><span className="tile big"><Art name={b.t.name} /></span></div>
+          <p className="mt-5 mb-0 text-[1.375rem] leading-snug tracking-[-0.02em]">{pct(sales.together[a.i][b.i] / a.n)} of orders with {a.t.name.toLowerCase()} also had {b.t.name.toLowerCase()}.</p><p className="num mt-2 mb-0 text-(--soft)">{int(sales.together[a.i][b.i])} of {int(a.n)} orders</p></div>}
       </div>
-      <Read>Read each row from the left. The number is the share, in percent, of orders with that product that also had the one above. Point at or tap a square to spell it out.</Read>
+      <Read>{narrow ? `Each bar is the share of orders with ${a.t.name.toLowerCase()} that also had that product. Choose another product to compare.` : `Read each row from the left. The number is the share, in percent, of orders with that product that also had the one above. Point at or tap a square to spell it out.`}</Read>
     </Section>
   );
 }

@@ -5,7 +5,7 @@
 - [AffectUI](https://github.com/flohoeller/affectui), in `src/components/affectui`. Copyright (c) 2026 Florian Höller (adfects)
 - [Evil Charts](https://evilcharts.com), in `src/components/evilcharts`. Copyright (c) 2026 Gurbinder
 - [beUI](https://beui.dev), in `src/components/motion`. Copyright (c) 2026 Saurabh Chauhan
-- [UI Arc](https://uiarc.dev), in `src/components/arc`. Copyright (c) Elia Kuratli. The table keeps its columns on a phone and scrolls sideways
+- [UI Arc](https://uiarc.dev), in `src/components/arc`. Copyright (c) Elia Kuratli. On a phone the table turns each row into a card
 
 ## Free components
 

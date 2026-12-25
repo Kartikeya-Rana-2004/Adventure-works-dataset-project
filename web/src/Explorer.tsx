@@ -61,7 +61,7 @@ export function Explorer() {
         <div className="w-full sm:w-56"><Select size="lg" aria-label="Country" options={[{ value: "all", label: "All countries" }, ...countries.map((c) => ({ value: c, label: c }))]} value={country} onChange={setCountry} /></div>
         <div className="flex flex-wrap gap-x-5" role="group" aria-label="Categories">{categories.map((c, i) => <label key={c} className="flex min-h-11 cursor-pointer items-center gap-2"><input type="checkbox" checked={on[i]} onChange={() => toggle(i)} className="size-4" style={{ accentColor: CATEGORY[i] }} />{c}</label>)}</div>
       </div>
-      <dl className="num mt-10 mb-0 grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+      <dl className="num mt-10 mb-0 grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map(([a, v, f]) => <div key={a}><dt className="text-(--soft)">{a}</dt><dd className="m-0 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight tracking-[-0.04em]"><AnimatedNumber value={v} format={f} duration={0.5} startOnView={false} /></dd></div>)}
       </dl>
       <div className="mt-10"><Head title="Sales by month" />

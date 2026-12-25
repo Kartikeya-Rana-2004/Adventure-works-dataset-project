@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /* Flat drawings for the product types, because the sample data has no photos. All use a 100 by 100 box. */
-const K = "#17171a", G = "#8d8f96", W = "#ffffff";
+const K = "#17171a", G = "#8e8e96", W = "#ffffff";
 
 function Bike({ c, drop, thick = 3.6, bags }: { c: string; drop?: boolean; thick?: number; bags?: boolean }) {
   return (
@@ -22,7 +22,7 @@ const Tee = ({ c, stripe }: { c: string; stripe?: string }) => (
 
 const ART: Record<string, ReactNode> = {
   "Road Bikes": <Bike c="#d8342a" drop thick={2.8} />,
-  "Mountain Bikes": <Bike c="#34363d" thick={5.6} />,
+  "Mountain Bikes": <Bike c="#36353d" thick={5.6} />,
   "Touring Bikes": <Bike c="#2b62d9" drop bags />,
   "Tires and Tubes": <g fill="none"><circle cx="50" cy="50" r="33" stroke={K} strokeWidth="11" /><circle cx="50" cy="50" r="38" stroke={G} strokeWidth="2" strokeDasharray="4 5" /><circle cx="50" cy="50" r="22" stroke="#e58f8f" strokeWidth="6" /><path d="M50 27v9" stroke={K} strokeWidth="3" /></g>,
   Helmets: <g><path d="M14 58c0-24 16-38 38-38s36 15 36 36c0 5-4 7-9 7H22c-5 0-8-1-8-5z" fill="#d8342a" /><path d="M32 30c-6 6-9 14-9 22h9c0-9 3-17 8-24zM50 25c-4 8-6 17-6 27h10c0-10 0-19 3-27zM68 28c-3 7-4 15-4 24h10c0-8 0-14 2-19z" fill={K} /><path d="M26 63l14 18 20-18" fill="none" stroke={K} strokeWidth="3" strokeLinejoin="round" /><rect x="36" y="77" width="9" height="7" rx="2" fill={K} /></g>,

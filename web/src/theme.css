@@ -1,11 +1,12 @@
 @font-face { font-family: "Archivo"; src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
   --face: "Archivo", system-ui, sans-serif;
-  --bg: #ffffff; --panel: #ffffff; --wash: #f1f1f2; --ink: #0c0c0d; --soft: #626266; --line: #e0e0e3; --line-strong: #bdbdc2;
+  --bg: #ffffff; --panel: #ffffff; --wash: #f1f1f3; --ink: #0c0c0d; --soft: #626266; --line: #e0e0e3; --line-strong: #bdbdc2;
   --accent: #6d3fd6; --on-accent: #ffffff; --over: #e06a1b;
   --bikes: #6d3fd6; --accessories: #0b8f86; --clothing: #e06a1b;
+  --black: #0c0c0d; --white: #ffffff; --lift: #333336; --quiet: #77777b;
   --lilac: #c59cf2; --lime: #dcff5c; --sky: #aec4f6; --teal: #68c0bf; --sheet: #d8d8da;
-  --surface-raised: #ffffff; --shadow-floating: 0 12px 32px rgb(0 0 0 / .14);
+  --surface-raised: #ffffff; --shadow-floating: 0 12px 32px rgb(36 22 78 / .18);
 }
 h1, h2, h3 { font-weight: 500; }
 .btn-main { background: #0c0c0d; border-color: #0c0c0d; color: #fff; }

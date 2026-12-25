@@ -25,7 +25,7 @@ export function Ring() {
         </div>
       </div>
       <button type="button" className="hold" onClick={() => setPaused(!paused)}>{paused ? "Turn the ring" : "Stop the ring"}</button>
-      <h1 className="m-0 text-[clamp(2.3rem,5.2vw,4.6rem)] leading-none tracking-[-0.055em]">{short(total)} in sales,<br /><span className="text-[#77777b]">{pct(types.filter((x) => x.category === "Bikes").reduce((s, x) => s + x.revenue, 0) / total)} of it from bikes.</span></h1>
+      <h1 className="m-0 text-[clamp(2.3rem,5.2vw,4.6rem)] leading-none tracking-[-0.055em]">{short(total)} in sales,<br /><span className="text-(--quiet)">{pct(types.filter((x) => x.category === "Bikes").reduce((s, x) => s + x.revenue, 0) / total)} of it from bikes.</span></h1>
       <div className="hero-side">
         <ul className="picker">{types.map((p, i) => <li key={p.name}><button type="button" aria-pressed={on === i} onClick={() => setOn(i)}>{p.name}</button></li>)}</ul>
         <p className="m-0 text-(--soft)">Thirty months of orders from AdventureWorks, Microsoft's made-up bike shop for practicing with data. I built the steps that turn its raw files into the charts below.</p>
