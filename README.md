@@ -23,6 +23,10 @@ January 2015 to June 2017, calculated from the CSV files in `data/`:
 | 2016 | $9.32M | 10,695 |
 | 2017, January to June | $9.19M | 11,839 |
 
+In July 2016 the shop added touring bikes and 14 types of accessories and clothing. Orders went from 241 a month to 1,736, and the average order fell from $2,158 to $747. Since then 88% of bike orders have included something else.
+
+A third of customers ordered more than once, and they account for 72% of sales.
+
 Bikes are 94.9% of sales, accessories 3.6% and clothing 1.5%. Sales are quantity times list price, because the files don't record discounts or the price paid.
 
 ## How the pipeline is designed
@@ -95,4 +99,4 @@ Third-party components and fonts are listed in [web/THIRD_PARTY.md](web/THIRD_PA
 
 Kartikeya Rana, Applied Data Science, Penn State (graduated December 2026)
 
-[Portfolio](https://kartikeya-rana-2004.github.io/engineering-portfolio/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)
+[Portfolio](https://kartikeya-rana.kartikeya-rana-portfolio.workers.dev/) · [LinkedIn](https://linkedin.com/in/kartikeyarana2004) · [GitHub](https://github.com/Kartikeya-Rana-2004) · [kartikeyarana2004@gmail.com](mailto:kartikeyarana2004@gmail.com)

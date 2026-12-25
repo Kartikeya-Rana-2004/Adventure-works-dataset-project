@@ -1,0 +1,12 @@
+import raw from "./data/sales.json";
+export const sales = raw;
+export const { months, countries, categories, types } = raw;
+export const CATEGORY = ["var(--bikes)", "var(--accessories)", "var(--clothing)"];
+export const colorOf = (category: string) => CATEGORY[categories.indexOf(category)];
+export const total = types.reduce((s, t) => s + t.revenue, 0);
+export const int = (n: number) => Math.round(n).toLocaleString("en-US");
+export const usd = (n: number) => `$${int(n)}`;
+export const short = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 1 : 2)}M` : n >= 1000 ? `$${Math.round(n / 1000)}K` : `$${Math.round(n)}`);
+export const pct = (n: number, d = 0) => `${(n * 100).toFixed(d)}%`;
+export const monthName = (m: string, long = false) => new Date(`${m}-15T00:00:00`).toLocaleDateString("en-US", { month: long ? "long" : "short", year: "numeric" });
+export const flat = (...c: string[]) => ({ light: c, dark: c });

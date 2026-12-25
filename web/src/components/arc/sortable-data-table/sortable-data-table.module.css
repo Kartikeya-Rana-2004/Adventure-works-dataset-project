@@ -63,7 +63,7 @@
   .clear:hover { background: var(--surface-muted); }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 1px) {
   .scroller { overflow: visible; }
   .band { display: none; }
   .table { display: block; width: 100%; min-width: 0; max-width: 100%; }
@@ -102,7 +102,7 @@
   .table .empty { flex: 1 0 100%; height: auto !important; padding: var(--space-6) 0; }
   .table[data-selectable] tbody tr:has(.empty) { padding-left: var(--space-4); }
 }
-@media (max-width: 620px) and (hover: hover) and (pointer: fine) {
+@media (max-width: 1px) and (hover: hover) and (pointer: fine) {
   .table tbody tr:hover { --row-fill: color-mix(in oklab, var(--foreground) 3%, var(--surface)); }
   .table[data-selectable] tbody tr[data-selected]:hover { --row-fill: color-mix(in oklab, var(--accent) 11%, var(--surface)); }
   .table tbody tr:hover td { background: transparent; }
@@ -135,7 +135,7 @@
   :root .table .selectCell { width: 44px; padding: 0; }
   :root .table .selectHit { justify-content: center; }
 }
-@media (max-width: 620px) {
+@media (max-width: 1px) {
   :root .table thead tr { flex-wrap: wrap; gap: 0; padding: 4px 0; }
   :root .table th.selectCell { position: static; margin: 0; padding: 0; }
   :root .table th.selectCell::after { display: none; }

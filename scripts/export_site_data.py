@@ -16,6 +16,75 @@ def read(name):
     return pd.read_csv(ROOT / "data" / f"AdventureWorks_{name}.csv", encoding="latin1")
 
 
+def findings(s, r, months):
+    """Figures for the sections below the dashboard."""
+    s = s.assign(day=pd.to_datetime(s.OrderDate))
+    launch = pd.Timestamp("2016-07-01")
+    mi = {m: i for i, m in enumerate(months)}
+
+    # One row per product type, with sales and units for every month.
+    t = s.groupby(["SubcategoryName", "CategoryName"]).agg(
+        revenue=("revenue", "sum"), profit=("profit", "sum"), units=("OrderQuantity", "sum"), first=("day", "min"),
+        products=("ProductName", "nunique"), orders=("OrderNumber", "nunique")).reset_index()
+    back = r.groupby("SubcategoryName").ReturnQuantity.sum()
+    monthly = s.groupby(["SubcategoryName", "month"]).agg(revenue=("revenue", "sum"), units=("OrderQuantity", "sum"))
+    types = []
+    for row in t.sort_values("revenue", ascending=False).itertuples():
+        m = monthly.loc[row.SubcategoryName]
+        types.append({"name": row.SubcategoryName, "category": row.CategoryName, "revenue": round(row.revenue), "profit": round(row.profit),
+                      "units": int(row.units), "returned": int(back.get(row.SubcategoryName, 0)), "products": int(row.products),
+                      "orders": int(row.orders), "first": str(row.first.date()),
+                      "sales": [round(m.revenue.get(x, 0)) for x in months], "sold": [int(m.units.get(x, 0)) for x in months]})
+    assert abs(sum(x["revenue"] for x in types) - s.revenue.sum()) < 20
+
+    # Each order: size, number of different products, and what it holds.
+    o = s.groupby("OrderNumber").agg(revenue=("revenue", "sum"), kinds=("ProductKey", "nunique"), day=("day", "min"),
+                                     customer=("CustomerKey", "first"), groups=("CategoryName", "nunique"))
+    o["bike"] = o.index.isin(s[s.CategoryName == "Bikes"].OrderNumber)
+    o["month"] = o.day.dt.strftime("%Y-%m")
+    by_month = o.groupby("month").agg(orders=("revenue", "size"), revenue=("revenue", "sum"), kinds=("kinds", "mean"))
+    after = o[o.day >= launch]
+    before = o[o.day < launch]
+
+    # Customers: how concentrated the sales are, and first orders against later ones.
+    c = o.groupby("customer").agg(revenue=("revenue", "sum"), orders=("revenue", "size"), first=("day", "min"))
+    ranked = c.revenue.sort_values(ascending=False).cumsum() / c.revenue.sum()
+    curve = [0] + [round(float(ranked.iloc[max(1, round(len(c) * q / 100)) - 1]), 4) for q in range(1, 101)]
+    o["first"] = o.day == o.customer.map(c["first"])
+    o["quarter"] = o.day.dt.year.astype(str) + " Q" + o.day.dt.quarter.astype(str)
+    quarters = [[q, int(g["first"].sum()), int((~g["first"]).sum())] for q, g in o.groupby("quarter")]
+    people = read("Customers").set_index("CustomerKey").join(c, how="inner")
+    income = people.AnnualIncome.str.replace(r"[^0-9]", "", regex=True).astype(int)
+    assert len(people) == len(c) and income.notna().all()
+    buyers = set(s[s.CategoryName == "Bikes"].CustomerKey)
+    bands = []
+    for name, low, high in [("Up to $30K", 0, 30000), ("$31K to $60K", 30000, 60000), ("$61K to $90K", 60000, 90000), ("Over $90K", 90000, 10**9)]:
+        g = people[(income > low) & (income <= high)]
+        bands.append([name, len(g), round(float(g.revenue.mean()), 2), round(sum(k in buyers for k in g.index) / len(g), 4)])
+
+    # What lands in the same order, since the wider range went on sale.
+    kinds = s[s.day >= launch].drop_duplicates(["OrderNumber", "SubcategoryName"])[["OrderNumber", "SubcategoryName"]]
+    pairs = kinds.merge(kinds, on="OrderNumber").groupby(["SubcategoryName_x", "SubcategoryName_y"]).size()
+    names = [x["name"] for x in types]
+    together = [[int(pairs.get((a, b), 0)) for b in names] for a in names]
+
+    run = json.loads((ROOT / "evidence" / "local-run.json").read_text(encoding="utf8"))
+    return {
+        "types": types, "together": together,
+        "orderMonths": [[int(by_month.orders[m]), round(by_month.revenue[m]), round(float(by_month.kinds[m]), 2)] for m in months],
+        "launch": {"month": mi["2016-07"], "before": [len(before), round(before.revenue.mean(), 2), round(before.kinds.mean(), 2)],
+                   "after": [len(after), round(after.revenue.mean(), 2), round(after.kinds.mean(), 2)],
+                   "bikeOrders": int(after.bike.sum()), "bikeOrdersWithExtras": int((after.bike & (after.groups > 1)).sum())},
+        "curve": curve, "quarters": quarters, "income": bands,
+        "repeat": {"customers": int((c.orders > 1).sum()), "revenue": round(float(c.revenue[c.orders > 1].sum() / c.revenue.sum()), 4)},
+        "halves": [[y, round(float(o[(o.day.dt.year == y) & (o.day.dt.month <= 6)].revenue.sum())), int(((o.day.dt.year == y) & (o.day.dt.month <= 6)).sum())] for y in (2015, 2016, 2017)],
+        "run": {"customers": run["loaded"]["customers"]["added"], "lines": run["lines"], "again": run["lines_added_by_loading_again"],
+                "tests": run["tests_run"], "failed": run["tests_failed"], "moved": run["history"]["customers_changed"],
+                "before": run["history"]["sales_2016_before"], "overwritten": run["history"]["sales_2016_if_overwritten"], "kept": run["history"]["sales_2016_with_history"]},
+        "productRows": len(read("Products")),
+    }
+
+
 def main():
     products = (
         read("Products")
@@ -57,7 +126,8 @@ def main():
         units=("OrderQuantity", "sum"), revenue=("revenue", "sum"), profit=("profit", "sum"))
     prod = prod.join(r.groupby(["ProductName", "CategoryName", "year"]).ReturnQuantity.sum().rename("returned")).fillna(0)
 
-    data = {
+    extra = findings(s, r, months)
+    data = {**extra,
         "months": months, "countries": countries, "categories": cats,
         "firstDay": str(pd.to_datetime(s.OrderDate).min().date()),
         "lastDay": str(pd.to_datetime(s.OrderDate).max().date()),

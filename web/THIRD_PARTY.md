@@ -5,7 +5,11 @@
 - [AffectUI](https://github.com/flohoeller/affectui), in `src/components/affectui`. Copyright (c) 2026 Florian Höller (adfects)
 - [Evil Charts](https://evilcharts.com), in `src/components/evilcharts`. Copyright (c) 2026 Gurbinder
 - [beUI](https://beui.dev), in `src/components/motion`. Copyright (c) 2026 Saurabh Chauhan
-- [UI Arc (free tier)](https://uiarc.dev), in `src/components/arc`. Its licence is on that site.
+- [UI Arc](https://uiarc.dev), in `src/components/arc`. Copyright (c) Elia Kuratli. The table keeps its columns on a phone and scrolls sideways
+
+## Free components
+
+- [Kobra](https://kobra.systems), the menu icon in `src/components/kobra`
 
 ## Libraries, MIT licence
 
